@@ -1,0 +1,9 @@
+﻿# Python 3.10–3.14. Modelo entrenado en Colab con scikit-learn 1.7.2 + xgboost 3.4.0.
+streamlit
+pandas>=2.2.3
+numpy==2.4.6
+scikit-learn==1.7.2
+# NO usar la misma versión de xgboost que Colab (3.4.0): en Windows ese .joblib falla con
+# "input stream corrupted". Con otra versión xgboost carga solo el modelo (aviso inofensivo) y predice igual.
+xgboost==3.4.1
+joblib==1.6.0

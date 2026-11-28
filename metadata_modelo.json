@@ -1,0 +1,69 @@
+{
+  "fecha_entrenamiento": "2026-11-28 06:40",
+  "prototipo": "Prototipo 2 - entrega atrasada",
+  "columnas_entrada": [
+    "distancia_km",
+    "carga_bodega_pct",
+    "tiempo_picking_min",
+    "prioridad"
+  ],
+  "columnas_numericas": [
+    "distancia_km",
+    "carga_bodega_pct",
+    "tiempo_picking_min"
+  ],
+  "columnas_descartadas": [
+    "pedido_id",
+    "error_preparacion",
+    "unidades",
+    "stock_disponible"
+  ],
+  "categorias_prioridad": [
+    "Alta",
+    "Normal",
+    "Urgente"
+  ],
+  "rangos_numericos": {
+    "distancia_km": {
+      "min": 7.0,
+      "max": 899.0
+    },
+    "carga_bodega_pct": {
+      "min": 45.0,
+      "max": 100.0
+    },
+    "tiempo_picking_min": {
+      "min": 2.0,
+      "max": 30.5
+    }
+  },
+  "umbral_decision": 0.4946882459123126,
+  "hiperparametros": {
+    "modelo__subsample": 0.8,
+    "modelo__reg_lambda": 5,
+    "modelo__n_estimators": 100,
+    "modelo__min_child_weight": 5,
+    "modelo__max_depth": 1,
+    "modelo__learning_rate": 0.05,
+    "modelo__gamma": 0,
+    "modelo__colsample_bytree": 0.8
+  },
+  "metricas_test": {
+    "roc_auc": 0.6447368421052632,
+    "roc_auc_ic95": [
+      0.5768682208592385,
+      0.7132114616249392
+    ],
+    "accuracy": 0.5916666666666667,
+    "precision": 0.5701754385964912,
+    "recall": 0.5701754385964912,
+    "f1": 0.5701754385964912
+  },
+  "versiones": {
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.0",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  }
+}
