@@ -2,6 +2,8 @@
 
 Aplicación web (Streamlit) que predice si un pedido **tendrá entrega atrasada (Sí/No)** y su **probabilidad**, usando el pipeline (scikit-learn + XGBoost calibrado) entrenado en Google Colab.
 
+https://logistixgrupo5-sf9fywkze4h4t72c3ja2im.streamlit.app/
+
 ## Ejecutar localmente
 
 Requiere Python 3.10–3.14.
