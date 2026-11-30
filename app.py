@@ -24,6 +24,7 @@ st.markdown(
       .resultado {padding: 1.2rem 1.4rem; border-radius: 12px; margin-top: 1rem; border: 1px solid;}
       .si {background: #fdecec; border-color: #e5484d; color: #8a1c1f;}
       .no {background: #e9f7ef; border-color: #30a46c; color: #13532f;}
+      .duda {background: #fff7e0; border-color: #f5a524; color: #6b4300;}
       .resultado h2 {margin: 0 0 .2rem; font-size: 1.35rem; color: inherit;}
       .resultado p {margin: 0;}
     </style>
@@ -52,6 +53,8 @@ modelo = cargar_modelo()
 meta = cargar_metadata()
 rangos = meta["rangos_numericos"]
 umbral = meta["umbral_decision"]
+# Modelo débil (AUC ~0.65): cerca del umbral no se da un Sí/No firme.
+MARGEN = 0.075
 
 ETIQUETAS = {
     "distancia_km": "Distancia (km)",
@@ -82,8 +85,12 @@ if enviado:
 
     pedido = pd.DataFrame([valores], columns=meta["columnas_entrada"])
     prob = float(modelo.predict_proba(pedido)[0][1])
-    atrasada = prob >= umbral
-    clase, titulo = ("si", "⚠️ Sí habrá entrega atrasada") if atrasada else ("no", "✅ No habrá entrega atrasada")
+    if abs(prob - umbral) < MARGEN:
+        clase, titulo = "duda", "🤔 Riesgo moderado: el modelo no puede asegurarlo"
+    elif prob >= umbral:
+        clase, titulo = "si", "⚠️ Sí habrá entrega atrasada"
+    else:
+        clase, titulo = "no", "✅ No habrá entrega atrasada"
     st.markdown(
         f"""<div class="resultado {clase}"><h2>{titulo}</h2>
         <p>Probabilidad de atraso: <b>{prob:.1%}</b></p></div>""",
@@ -93,6 +100,6 @@ if enviado:
 
 m = meta["metricas_test"]
 st.caption(
-    f"Umbral de decisión: {umbral:.1%} · Métricas en test: ROC-AUC {m['roc_auc']:.3f}, "
+    f"Umbral de decisión: {umbral:.1%} (zona de riesgo moderado: {umbral - MARGEN:.1%}–{umbral + MARGEN:.1%}) · Métricas en test: ROC-AUC {m['roc_auc']:.3f}, "
     f"accuracy {m['accuracy']:.1%}, F1 {m['f1']:.3f}."
 )
