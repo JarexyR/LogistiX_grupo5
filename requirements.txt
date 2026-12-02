@@ -7,3 +7,5 @@ scikit-learn==1.7.2
 # "input stream corrupted". Con otra versión xgboost carga solo el modelo (aviso inofensivo) y predice igual.
 xgboost==3.4.1
 joblib==1.6.0
+# Lee LogistiX.xlsx para el histograma de la app.
+openpyxl
