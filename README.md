@@ -21,6 +21,7 @@ Se abre en http://localhost:8501
 |---|---|
 | `app.py` | Interfaz web: formulario, validación de rangos y resultado |
 | `IA_LOGISTIX_simplificado.ipynb` | Notebook de Colab: limpieza, entrenamiento, calibración, umbral y exportación |
+| `IA_LOGISTIX_JIMENESROJASPERALTA.ipynb` | Versión corregida y comentada del notebook: selección de variables solo con train, filas de control en la comparación, comparación justa con la regresión logística, validación de entradas que bloquea datos inválidos, importancia por permutación y conclusiones. Mismo modelo y mismos resultados |
 | `modelo_atraso_logistix.joblib` | Pipeline completo (OneHotEncoder + XGBoost + calibración sigmoid). No requiere preprocesar a mano |
 | `metadata_modelo.json` | Columnas de entrada (en orden), categorías de prioridad, rangos de entrenamiento, umbral de decisión y métricas de test |
 | `LogistiX.xlsx` | Dataset (1200 pedidos) |
